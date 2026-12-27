@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سياسة الخصوصية — مصرف (Masraf)</title>
+  <meta name="description" content="سياسة الخصوصية لتطبيق مصرف (Masraf): كيف تُحفظ بياناتك المالية والفواتير، الأمان، وحقك في حذف حسابك وبياناتك بالكامل.">
+  <meta name="theme-color" content="#F4F4F2" id="meta-theme-color">
+  <link rel="canonical" href="https://hamza-masalma.github.io/masraf-app/privacy.html">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('masraf_theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0A' : '#F4F4F2');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطّ إلى المحتوى</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="مصرف — الرئيسية">
+        <img class="brand-logo" src="./assets/masraf-logo.webp" alt="شعار مصرف" width="34" height="34">
+        <span class="brand-text">مصرف</span>
+      </a>
+
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="./#features">المزايا</a>
+        <a href="./#download">التحميل</a>
+        <a href="./#faq">الأسئلة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="تبديل المظهر الفاتح والداكن"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-compact" href="./">العودة للرئيسية</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">الخصوصية والأمان</p>
+          <h1 class="section-title">سياسة الخصوصية لتطبيق مصرف</h1>
+          <p class="section-desc">آخر تحديث: 27 ديسمبر 2026</p>
+        </div>
+      </div>
+
+      <article class="glass-card prose-card">
+        <p>يحترم تطبيق <strong>مصرف (<bdi dir="ltr">Masraf</bdi>)</strong> خصوصيتك ويلتزم بحماية بياناتك المالية والشخصية. لا يحتوي التطبيق على إعلانات، ولا نبيع أو نشارك بياناتك مع أي جهات تسويقية.</p>
+
+        <h2>1. البيانات التي نجمعها</h2>
+        <ul class="prose-list">
+          <li>بيانات الحساب الأساسية عند تسجيل الدخول (البريد الإلكتروني أو اسم المستخدم عبر <bdi dir="ltr">Google</bdi> أو رمز <bdi dir="ltr">OTP</bdi>).</li>
+          <li>المعاملات المالية، التصنيفات، الميزانيات، والمساحات المشتركة التي تُدخلها بنفسك.</li>
+          <li>صور الفواتير أو المرفقات التي تختار إرفاقها بعملية معينة.</li>
+        </ul>
+
+        <h2>2. أين وكيف تُحفظ البيانات</h2>
+        <ul class="prose-list">
+          <li>تُحفظ البيانات السحابية على خوادم <bdi dir="ltr">Supabase</bdi> مع عزل كامل لكل مساحة عمل باستخدام قواعد أمان <bdi dir="ltr">Row-Level Security (RLS)</bdi>.</li>
+          <li>تُخزَّن صور الفواتير في حاوية تخزين خاصة لا يمكن الوصول إليها إلا من أعضاء المساحة المصرح لهم.</li>
+          <li>تُحفظ نسخة محلية خفيفة على جهازك فقط لدعم العمل بدون إنترنت والمزامنة عند عودة الاتصال.</li>
+        </ul>
+
+        <h2>3. قراءة الفواتير (<bdi dir="ltr">OCR</bdi>)</h2>
+        <p>تتم عملية قراءة النصوص واستخراج المبلغ من صور الفواتير محلياً على جهاز أندرويد مباشرة عبر مكتبة التعرف الضوئي على الجهاز، دون إرسال الصورة إلى خدمات تحليل خارجية.</p>
+
+        <h2>4. حذف الحساب والبيانات</h2>
+        <p>يمكنك حذف حسابك وجميع بياناتك المرتبطة به مباشرة من داخل إعدادات التطبيق في أي وقت. عند تنفيذ الحذف تُزال بيانات الحساب بشكل دائم.</p>
+
+        <h2>5. صفحة التحميل</h2>
+        <p>هذه الصفحة التعريفية لا تستخدم ملفات تتبع إعلانية، وتحفظ اختيارك للمظهر (فاتح أو داكن) محلياً داخل متصفحك فقط.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo" src="./assets/masraf-logo.webp" alt="شعار مصرف" width="28" height="28">
+        <span>مصرف · <bdi dir="ltr">Masraf</bdi></span>
+      </div>
+      <div class="footer-links">
+        <a href="./">الرئيسية</a>
+        <a href="./#download">التحميل</a>
+        <a href="./#faq">الأسئلة</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      if (!toggle) return;
+      var sync = function () {
+        var dark = document.documentElement.dataset.theme === 'dark';
+        toggle.setAttribute('aria-pressed', String(dark));
+      };
+      sync();
+      toggle.addEventListener('click', function () {
+        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', next === 'dark' ? '#0A0A0A' : '#F4F4F2');
+        try { localStorage.setItem('masraf_theme', next); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
