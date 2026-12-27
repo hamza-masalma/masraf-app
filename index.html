@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مصرف (Masraf) — مالية عائلتك بوضوح تام</title>
+  <meta name="description" content="تطبيق مصرف لإدارة مصاريف العائلة والمساحات المشتركة بتصميم مونوكروم هادئ. تحميل مباشر وآمن لآخر إصدار.">
+  <meta name="theme-color" content="#F4F4F2" id="meta-theme-color">
+  <meta property="og:title" content="مصرف (Masraf) — مالية عائلتك بوضوح تام">
+  <meta property="og:description" content="مساحات عمل عائلية وشخصية، تقسيم مصاريف، تسوية ديون، وقراءة فواتير في واجهة مونوكروم تعمل حتى بدون إنترنت.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('masraf_theme');
+        var theme = (saved === 'dark' || saved === 'light')
+          ? saved
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0A0A0A' : '#F4F4F2');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">تخطّ إلى المحتوى</a>
+
+  <!-- Sticky Frosted Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="مصرف — الرئيسية">
+        <img class="brand-logo" src="./assets/masraf-logo.png" alt="شعار مصرف" width="34" height="34">
+        <span class="brand-text">مصرف</span>
+      </a>
+
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="#features">المزايا</a>
+        <a href="#download">التحميل</a>
+        <a href="#install">التثبيت</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="تبديل المظهر الفاتح والداكن"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a class="btn btn-primary btn-compact" href="#download">حمّل التطبيق</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div id="hero-release-badge" class="release-pill is-loading" aria-live="polite">
+            <span class="pill-dot" aria-hidden="true"></span>
+            <span class="pill-text">جاري التحقق من أحدث إصدار…</span>
+          </div>
+
+          <h1 class="hero-title">مالية عائلتك بوضوح تام، بدون تشتّت.</h1>
+          <p class="hero-subtitle">
+            تطبيق مصرف يجمع مساحات العمل العائلية والشخصية، تقسيم المصاريف، تسوية الديون، وقراءة الفواتير في واجهة مونوكروم هادئة تعمل حتى بدون إنترنت.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              id="hero-download-btn"
+              class="btn btn-primary btn-lg"
+              href="https://github.com/hamza-masalma/masraf-app/releases/download/v1.2.0-build3/app-release.apk"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+              <span id="hero-download-label">حمّل مصرف للأندرويد</span>
+            </a>
+
+            <a
+              class="btn btn-secondary btn-lg"
+              href="#install"
+            >
+              <span>طريقة التثبيت</span>
+              <svg class="mirror-rtl" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+
+          <ul class="trust-strip" aria-label="مميزات التحميل">
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span>تحميل مباشر وآمن</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span>مجاني بالكامل</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span>يتحدّث تلقائياً مع كل إصدار</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Monochrome Phone Preview -->
+        <div class="hero-visual" aria-label="معاينة واجهة تطبيق مصرف">
+          <div class="phone-frame">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <div class="workspace-pill">
+                  <span class="workspace-dot" aria-hidden="true"></span>
+                  <span>البيت</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </div>
+                <span class="phone-id"><bdi dir="ltr">MSF-8K42Q1</bdi></span>
+              </div>
+
+              <div class="phone-balance-card">
+                <p class="phone-label">صافي رصيد الشهر</p>
+                <p class="phone-amount"><span class="num">24,850</span> <bdi dir="ltr" class="currency">TRY</bdi></p>
+                <div class="phone-metrics">
+                  <div class="metric-item">
+                    <span>الدخل</span>
+                    <strong class="num">+42,000</strong>
+                  </div>
+                  <div class="metric-divider" aria-hidden="true"></div>
+                  <div class="metric-item">
+                    <span>المصروف</span>
+                    <strong class="num">−17,150</strong>
+                  </div>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill"></div>
+                </div>
+              </div>
+
+              <div class="phone-section-head">
+                <span>أحدث العمليات</span>
+                <span class="phone-sub">3 اليوم</span>
+              </div>
+
+              <ul class="phone-ops">
+                <li class="phone-op">
+                  <span class="op-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="8" cy="21" r="1"></circle>
+                      <circle cx="19" cy="21" r="1"></circle>
+                      <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                    </svg>
+                  </span>
+                  <div class="op-meta">
+                    <span class="op-title">مقاضي الأسبوع</span>
+                    <span class="op-note">مقسّم بالتساوي · 2 أعضاء</span>
+                  </div>
+                  <span class="op-amount num">−1,420</span>
+                </li>
+                <li class="phone-op">
+                  <span class="op-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                  </span>
+                  <div class="op-meta">
+                    <span class="op-title">فاتورة الكهرباء</span>
+                    <span class="op-note">قراءة فاتورة <bdi dir="ltr">OCR</bdi></span>
+                  </div>
+                  <span class="op-amount num">−680</span>
+                </li>
+                <li class="phone-op">
+                  <span class="op-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                  </span>
+                  <div class="op-meta">
+                    <span class="op-title">تسوية رصيد</span>
+                    <span class="op-note">تحويل مؤكّد · <bdi dir="ltr">USD</bdi></span>
+                  </div>
+                  <span class="op-amount num">+350</span>
+                </li>
+              </ul>
+
+              <div class="phone-nav" aria-hidden="true">
+                <span class="phone-nav-item is-active">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                </span>
+                <span class="phone-nav-item">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" x2="21" y1="6" y2="6"></line>
+                    <line x1="8" x2="21" y1="12" y2="12"></line>
+                    <line x1="8" x2="21" y1="18" y2="18"></line>
+                    <line x1="3" x2="3.01" y1="6" y2="6"></line>
+                    <line x1="3" x2="3.01" y1="12" y2="12"></line>
+                    <line x1="3" x2="3.01" y1="18" y2="18"></line>
+                  </svg>
+                </span>
+                <span class="phone-nav-plus">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5v14"></path>
+                  </svg>
+                </span>
+                <span class="phone-nav-item">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                </span>
+                <span class="phone-nav-item">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" x2="20" y1="12" y2="12"></line>
+                    <line x1="4" x2="20" y1="6" y2="6"></line>
+                    <line x1="4" x2="20" y1="18" y2="18"></line>
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Release & Downloads Hub -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">التحميل المباشر</p>
+            <h2 class="section-title">أحدث إصدار من مصرف</h2>
+            <p class="section-desc">تُسحب روابط التحميل ورقم الإصدار تلقائياً مع كل تحديث رسمي.</p>
+          </div>
+          <div id="release-meta" class="release-meta" aria-live="polite">
+            <span class="meta-chip num" id="release-version-chip"><bdi dir="ltr">v1.2.0-build3</bdi></span>
+            <span class="meta-date" id="release-date-label"></span>
+          </div>
+        </div>
+
+        <!-- Inline Error / Rate-limit Notice -->
+        <div id="release-notice" class="notice-banner" role="status" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" x2="12" y1="8" y2="12"></line>
+            <line x1="12" x2="12.01" y1="16" y2="16"></line>
+          </svg>
+          <span>تعذّر تحديث بيانات الإصدار تلقائياً — يمكنك التحميل مباشرة بالنسخة المحفوظة أدناه أو المحاولة مجدداً.</span>
+          <button id="retry-release-btn" class="btn btn-secondary btn-compact" type="button">إعادة المحاولة</button>
+        </div>
+
+        <!-- Skeleton Loading State -->
+        <div id="downloads-skeleton" class="downloads-grid" aria-hidden="true">
+          <div class="glass-card skeleton-card">
+            <div class="skeleton-line w-40"></div>
+            <div class="skeleton-line w-70"></div>
+            <div class="skeleton-line w-55"></div>
+            <div class="skeleton-btn"></div>
+          </div>
+          <div class="glass-card skeleton-card">
+            <div class="skeleton-line w-35"></div>
+            <div class="skeleton-line w-65"></div>
+            <div class="skeleton-btn"></div>
+          </div>
+          <div class="glass-card skeleton-card">
+            <div class="skeleton-line w-35"></div>
+            <div class="skeleton-line w-65"></div>
+            <div class="skeleton-btn"></div>
+          </div>
+        </div>
+
+        <!-- Platform Cards -->
+        <div id="downloads-grid" class="downloads-grid" hidden>
+          <!-- Android Card (Primary) -->
+          <article id="card-android" class="glass-card platform-card is-primary">
+            <div class="platform-top">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                    <path d="M12 18h.01"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="platform-name"><bdi dir="ltr">Android (APK)</bdi></h3>
+                  <p class="platform-sub" id="android-filename"><bdi dir="ltr">app-release.apk</bdi></p>
+                </div>
+              </div>
+              <span id="android-rec-badge" class="status-badge is-solid">متاح الآن</span>
+            </div>
+
+            <dl class="asset-specs">
+              <div>
+                <dt>الحجم</dt>
+                <dd class="num" id="android-size"><bdi dir="ltr">94.4 MB</bdi></dd>
+              </div>
+              <div>
+                <dt>التحميلات</dt>
+                <dd class="num" id="android-downloads">3</dd>
+              </div>
+              <div>
+                <dt>الإصدار</dt>
+                <dd class="num" id="android-version"><bdi dir="ltr">v1.2.0-build3</bdi></dd>
+              </div>
+            </dl>
+
+            <div class="platform-actions">
+              <a
+                id="android-download-btn"
+                class="btn btn-primary btn-block"
+                href="https://github.com/hamza-masalma/masraf-app/releases/download/v1.2.0-build3/app-release.apk"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12"></path>
+                  <path d="m7 10 5 5 5-5"></path>
+                  <path d="M5 21h14"></path>
+                </svg>
+                <span>تحميل مباشر للأندرويد</span>
+              </a>
+
+              <button id="copy-sha-btn" class="btn btn-secondary btn-block" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span>نسخ بصمة <bdi dir="ltr">SHA-256</bdi></span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Windows Card -->
+          <article id="card-windows" class="glass-card platform-card">
+            <div class="platform-top">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                    <line x1="8" x2="16" y1="21" y2="21"></line>
+                    <line x1="12" x2="12" y1="17" y2="21"></line>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="platform-name"><bdi dir="ltr">Windows</bdi></h3>
+                  <p class="platform-sub" id="windows-subtitle">ملف تثبيت سطح المكتب</p>
+                </div>
+              </div>
+              <span id="windows-badge" class="status-badge">قريباً</span>
+            </div>
+            <p class="platform-note" id="windows-note">عند نشر حزمة <bdi dir="ltr">.exe</bdi> أو <bdi dir="ltr">.msix</bdi> في الإصدار الجديد، سيظهر رابط التحميل المباشر هنا تلقائياً.</p>
+            <div class="platform-actions">
+              <a id="windows-download-btn" class="btn btn-secondary btn-block is-disabled" aria-disabled="true" tabindex="-1">غير متاح في هذا الإصدار</a>
+            </div>
+          </article>
+
+          <!-- macOS Card -->
+          <article id="card-macos" class="glass-card platform-card">
+            <div class="platform-top">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="12" x="3" y="4" rx="2"></rect>
+                    <path d="M2 20h20"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="platform-name"><bdi dir="ltr">macOS</bdi></h3>
+                  <p class="platform-sub" id="macos-subtitle">حزمة <bdi dir="ltr">.dmg</bdi></p>
+                </div>
+              </div>
+              <span id="macos-badge" class="status-badge">قريباً</span>
+            </div>
+            <p class="platform-note" id="macos-note">ستُفعّل البطاقة تلقائياً فور توفر ملف <bdi dir="ltr">.dmg</bdi> في الإصدار الرسمي.</p>
+            <div class="platform-actions">
+              <a id="macos-download-btn" class="btn btn-secondary btn-block is-disabled" aria-disabled="true" tabindex="-1">غير متاح في هذا الإصدار</a>
+            </div>
+          </article>
+
+          <!-- iOS Card -->
+          <article id="card-ios" class="glass-card platform-card">
+            <div class="platform-top">
+              <div class="platform-title-wrap">
+                <span class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="14" height="20" x="5" y="2" rx="3" ry="3"></rect>
+                    <path d="M10 5h4"></path>
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="platform-name"><bdi dir="ltr">iOS</bdi></h3>
+                  <p class="platform-sub"><bdi dir="ltr">App Store / TestFlight</bdi></p>
+                </div>
+              </div>
+              <span class="status-badge">قريباً</span>
+            </div>
+            <p class="platform-note">لا يسمح نظام <bdi dir="ltr">iOS</bdi> بالتثبيت المباشر خارج المتجر — سيتوفر رابط <bdi dir="ltr">TestFlight</bdi> هنا لاحقاً.</p>
+            <div class="platform-actions">
+              <span class="btn btn-secondary btn-block is-disabled" aria-disabled="true">قريباً عبر المتجر</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Release Notes Box -->
+        <div class="glass-card release-notes-card">
+          <div class="release-notes-head">
+            <h3>ملاحظات الإصدار</h3>
+          </div>
+          <p id="release-notes-body" class="release-notes-body" dir="auto">Release APK (94.39 MB) built on 2026-12-07.</p>
+          <p id="android-sha-preview" class="sha-preview" dir="ltr">
+            SHA-256: d1ab1dde9d51951ce1ee08197a51a92945376a2fd1507a08e1c29565b3ae86ff
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features Bento Grid -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">المزايا الأساسية</p>
+            <h2 class="section-title">كل ما تحتاجه لإدارة المصاريف بهدوء</h2>
+            <p class="section-desc">مصمّم للعائلة والأفراد دون قوائم مزدحمة أو ألوان مشتّتة.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="glass-card feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+            <h3>مساحات عمل متعددة ومعزولة</h3>
+            <p>افصل مصاريف البيت، الشخصي، والرحلات، وشارك المساحة عبر رابط دعوة أو معرّف <bdi dir="ltr">MSF-XXXXXX</bdi>.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m16 3 4 4-4 4"></path>
+                <path d="M20 7H4"></path>
+                <path d="m8 21-4-4 4-4"></path>
+                <path d="M4 17h16"></path>
+              </svg>
+            </span>
+            <h3>تقسيم ذكي وتسوية الديون</h3>
+            <p>قسّم الفاتورة بالتساوي أو بمبالغ مخصّصة، واحسب أقل عدد تحويلات لتصفية الحسابات بـ <bdi dir="ltr">TRY</bdi> و<bdi dir="ltr">USD</bdi>.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                <path d="M7 12h10"></path>
+              </svg>
+            </span>
+            <h3>قراءة الفواتير تلقائياً (<bdi dir="ltr">OCR</bdi>)</h3>
+            <p>التقط الفاتورة ليقرأ التطبيق المبلغ على جهازك مباشرة مع حفظ المرفق بخصوصية تامة.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 2l20 20"></path>
+                <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
+                <path d="M5 12.859a10 10 0 0 1 5.17-2.69"></path>
+                <path d="M19 12.859a10 10 0 0 0-2.007-1.523"></path>
+                <path d="M2 8.82a15 15 0 0 1 4.177-2.643"></path>
+                <path d="M22 8.82a15 15 0 0 0-11.288-3.764"></path>
+                <path d="M12 20h.01"></path>
+              </svg>
+            </span>
+            <h3>يعمل بدون إنترنت (<bdi dir="ltr">Offline-First</bdi>)</h3>
+            <p>تصفّح وسجّل عملياتك في أي وقت مع مزامنة تلقائية فور عودة الاتصال.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" x2="8" y1="13" y2="13"></line>
+                <line x1="16" x2="8" y1="17" y2="17"></line>
+              </svg>
+            </span>
+            <h3>تصدير احترافي بضغطة زر</h3>
+            <p>صدّر العمليات أو التقارير الكاملة بصيغ <bdi dir="ltr">PDF</bdi> و<bdi dir="ltr">PNG</bdi> وجداول <bdi dir="ltr">Excel (.xlsx)</bdi>.</p>
+          </article>
+
+          <article class="glass-card feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a10 10 0 0 0 0 20Z" fill="currentColor"></path>
+              </svg>
+            </span>
+            <h3>مونوكروم هادئ و4 لغات</h3>
+            <p>انقلاب كامل بين الوضع الفاتح والداكن مع دعم العربية، الإنجليزية، التركية، والإسبانية.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Android Direct Install Guide -->
+    <section id="install" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">دليل التثبيت</p>
+            <h2 class="section-title">تثبيت مصرف على أندرويد في 3 خطوات</h2>
+            <p class="section-desc">لأن التحميل مباشر للنسخة الرسمية خارج المتجر، يطلب أندرويد تأكيد الإذن مرة واحدة فقط.</p>
+          </div>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="glass-card step-card reveal">
+            <span class="step-num num">01</span>
+            <h3>حمّل ملف <bdi dir="ltr">APK</bdi></h3>
+            <p>اضغط زر <strong>تحميل مباشر للأندرويد</strong> لحفظ ملف <bdi dir="ltr">app-release.apk</bdi> على جهازك.</p>
+          </li>
+          <li class="glass-card step-card reveal">
+            <span class="step-num num">02</span>
+            <h3>اسمح بالتثبيت من المتصفح</h3>
+            <p>افتح الملف من الإشعارات، وإذا طلب النظام الإذن فعّل <strong>السماح من هذا المصدر</strong> للمتصفح.</p>
+          </li>
+          <li class="glass-card step-card reveal">
+            <span class="step-num num">03</span>
+            <h3>ثبّت وافتح مصرف</h3>
+            <p>اضغط <strong>تثبيت</strong> وابدأ فوراً. جميع الملفات من المصدر الرسمي ويمكنك التحقق من بصمة <bdi dir="ltr">SHA-256</bdi>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="brand-logo" src="./assets/masraf-logo.png" alt="شعار مصرف" width="28" height="28">
+        <span>مصرف · <bdi dir="ltr">Masraf</bdi></span>
+        <span class="footer-version num" id="footer-version"><bdi dir="ltr">v1.2.0-build3</bdi></span>
+      </div>
+
+      <div class="footer-links">
+        <a href="#features">المزايا</a>
+        <a href="#download">التحميل</a>
+        <a href="#install">التثبيت</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Live Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
