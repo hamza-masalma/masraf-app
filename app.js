@@ -9,18 +9,18 @@
 
   // Verified fallback release so downloads always work even if offline or rate-limited
   const FALLBACK_RELEASE = {
-    tag_name: 'v1.2.0-build3',
-    name: 'Masraf v1.2.0 (Build 3)',
-    body: 'Release APK (94.39 MB) built on 2026-12-07.',
-    published_at: '2026-12-26T21:38:25Z',
-    html_url: `https://github.com/${REPO}/releases/tag/v1.2.0-build3`,
+    tag_name: 'v1.2.2-build5',
+    name: 'Masraf v1.2.2 (Build 5)',
+    body: 'New official Masraf Folded Ledger House monochrome brand identity across app icon, Android dark splash screen (#0A0A0A), and all brand surfaces.',
+    published_at: '2026-12-27T10:45:00Z',
+    html_url: `https://github.com/${REPO}/releases/tag/v1.2.2-build5`,
     assets: [
       {
         name: 'app-release.apk',
-        size: 98978256,
-        download_count: 3,
-        browser_download_url: `https://github.com/${REPO}/releases/download/v1.2.0-build3/app-release.apk`,
-        digest: 'sha256:d1ab1dde9d51951ce1ee08197a51a92945376a2fd1507a08e1c29565b3ae86ff',
+        size: 98181008,
+        download_count: 0,
+        browser_download_url: `https://github.com/${REPO}/releases/download/v1.2.2-build5/app-release.apk`,
+        digest: 'sha256:a057f74924a78d608bc7d73c990e008165278f1670c5e4a1b899762162aaee72',
       },
     ],
   };
