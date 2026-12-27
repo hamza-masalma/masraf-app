@@ -4,7 +4,7 @@
   const REPO = 'hamza-masalma/masraf-app';
   const RELEASE_API = `https://api.github.com/repos/${REPO}/releases/latest`;
   const CACHE_KEY = 'masraf_latest_release_v1';
-  const CACHE_TTL_MS = 5 * 60 * 1000;
+  const CACHE_TTL_MS = 60 * 1000;
   const THEME_KEY = 'masraf_theme';
 
   // Verified fallback release so downloads always work even if offline or rate-limited
@@ -280,11 +280,12 @@
   }
 
   async function fetchLatestRelease(forceRefresh) {
+    let hadCached = false;
     if (!forceRefresh) {
       const cached = readCache();
       if (cached) {
         renderRelease(cached, false);
-        return;
+        hadCached = true;
       }
     }
 
@@ -293,6 +294,7 @@
 
     try {
       const response = await fetch(RELEASE_API, {
+        cache: 'no-store',
         headers: { Accept: 'application/vnd.github+json' },
         signal: controller.signal,
       });
@@ -303,7 +305,9 @@
       writeCache(data);
       renderRelease(data, false);
     } catch {
-      renderRelease(FALLBACK_RELEASE, true);
+      if (!hadCached) {
+        renderRelease(FALLBACK_RELEASE, true);
+      }
     } finally {
       clearTimeout(timeoutId);
     }
